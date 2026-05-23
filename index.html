@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeatureReport Demo - Generative UI Feedback Loop</title>
+  <!-- Google Fonts: Outfit for sleek modern UI, Fira Code for logs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- JSZip CDN for exporting mock webapp -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Feature<span class="logo-accent">Report</span></span>
+      <span class="badge">DEMO</span>
+    </div>
+    <div class="header-actions">
+      <button id="toggle-settings-btn" class="icon-btn" title="AI Compiler Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-settings"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard">
+    
+    <!-- Left Column: Pitch, Scenarios, Console Logs -->
+    <section class="panel-left">
+      <!-- Pitch Card -->
+      <div class="glass-card pitch-card">
+        <h1>Transform Feedback into Working Software</h1>
+        <p>
+          FeatureReport eliminates the manual gap between raw user requests and UI design. When a user requests a feature, our widget captures the application's DOM context, processes the request, and instantly delivers an interactive prototype back to the product team—and letting the user try it immediately!
+        </p>
+      </div>
+
+      <!-- Guided Scenarios -->
+      <div class="glass-card scenarios-card">
+        <h3>Test Killer Demo Scenarios</h3>
+        <p class="section-subtitle">Click a scenario below to auto-fill the feedback widget inside the sandbox and watch the Generative UI engine build it live.</p>
+        
+        <div class="scenarios-list">
+          <button class="scenario-btn" data-scenario="layout">
+            <span class="scenario-number">01</span>
+            <div class="scenario-info">
+              <h4>Layout Column Change</h4>
+              <p>"Add a middle column called 'In Progress' between To Do and Done."</p>
+            </div>
+            <span class="scenario-arrow">→</span>
+          </button>
+          
+          <button class="scenario-btn" data-scenario="tags">
+            <span class="scenario-number">02</span>
+            <div class="scenario-info">
+              <h4>Data Enrichment</h4>
+              <p>"Tasks need priority levels. Add High/Medium/Low tags to cards."</p>
+            </div>
+            <span class="scenario-arrow">→</span>
+          </button>
+          
+          <button class="scenario-btn" data-scenario="timer">
+            <span class="scenario-number">03</span>
+            <div class="scenario-info">
+              <h4>Productivity Hack</h4>
+              <p>"Add an interactive Pomodoro timer to the top of the board."</p>
+            </div>
+            <span class="scenario-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pipeline Visualization -->
+      <div class="glass-card pipeline-card">
+        <h3>Feedback Loop Pipeline</h3>
+        <div class="pipeline-flow">
+          <div class="pipeline-step" id="step-prompt">
+            <div class="step-dot"></div>
+            <span>1. Feedback Sent</span>
+          </div>
+          <div class="pipeline-step-arrow"></div>
+          <div class="pipeline-step" id="step-dom">
+            <div class="step-dot"></div>
+            <span>2. DOM Capture</span>
+          </div>
+          <div class="pipeline-step-arrow"></div>
+          <div class="pipeline-step" id="step-ai">
+            <div class="step-dot"></div>
+            <span>3. VLM Compiler</span>
+          </div>
+          <div class="pipeline-step-arrow"></div>
+          <div class="pipeline-step" id="step-inject">
+            <div class="step-dot"></div>
+            <span>4. Hot Reload</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Terminal / Log Console -->
+      <div class="glass-card terminal-card">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">system_compiler.log</span>
+          <button id="clear-logs-btn" class="text-btn">Clear</button>
+        </div>
+        <div id="terminal-body" class="terminal-body">
+          <div class="log-line system">[SYSTEM] FeatureReport Demo Compiler active. Waiting for input...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Sandbox Browser Container -->
+    <section class="panel-right">
+      <div class="browser-window">
+        <!-- Browser Chrome -->
+        <div class="browser-header">
+          <div class="browser-controls">
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+          </div>
+          <div class="browser-address">
+            <span class="lock-icon">🔒</span>
+            <span class="address-text">https://sandbox.app/tasks</span>
+          </div>
+          <div class="browser-actions">
+            <!-- Sandbox Version Toggle badge -->
+            <div id="sandbox-version-badge" class="version-badge original">Original App</div>
+          </div>
+        </div>
+
+        <!-- Browser Viewport / Sandbox Canvas -->
+        <div id="sandbox-viewport" class="browser-body">
+          <!-- Scanner Overlay for visual scan effect -->
+          <div id="scanner-overlay" class="scanner-overlay">
+            <div class="scanner-bar"></div>
+            <div class="scanner-text">READING DOM STRUCTURE...</div>
+          </div>
+
+          <!-- The Todo Application (Target Base App) -->
+          <div id="todo-app-root">
+            <!-- Will be dynamically managed/initialized by sandbox.js -->
+          </div>
+
+          <!-- FeatureReport Floating Widget Bubble (Injected dynamically or rendered here) -->
+          <div id="widget-container"></div>
+        </div>
+      </div>
+
+      <!-- Control Bar underneath the sandbox browser -->
+      <div class="sandbox-controls">
+        <div class="toggle-group">
+          <button id="view-original-btn" class="toggle-btn active">Original App</button>
+          <button id="view-mock-btn" class="toggle-btn" disabled>
+            <span>Generative Mock</span>
+            <span class="mock-ready-dot"></span>
+          </button>
+        </div>
+        <button id="download-zip-btn" class="action-btn primary-gradient" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Mock App (.zip)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Gemini API Configuration Modal Overlay -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3>AI Compiler Settings</h3>
+        <button id="close-settings-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>By default, this demo runs a premium, high-fidelity simulator for the guided scenarios. Toggle live mode and enter your Gemini API key to enable actual dynamic AI layout modifications on any custom prompt!</p>
+        
+        <div class="form-group">
+          <label class="switch-label">
+            <input type="checkbox" id="enable-live-ai">
+            <span class="switch-custom"></span>
+            <span class="label-text">Enable Live Gemini API compiler</span>
+          </label>
+        </div>
+
+        <div id="api-key-container" class="form-group password-group" style="display: none;">
+          <label for="gemini-api-key">Gemini API Key</label>
+          <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="form-input">
+          <p class="form-help">Your API key is processed purely client-side and sent directly to Google's official API. It is never stored on external servers.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-settings-btn" class="action-btn primary-gradient">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Generation Scripts -->
+  <script src="engine.js"></script>
+  <script src="sandbox.js"></script>
+  <script src="widget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
